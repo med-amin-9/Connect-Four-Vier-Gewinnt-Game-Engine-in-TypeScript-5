@@ -16,17 +16,33 @@ const LEER: Leer = " ";
 export class VierGewinnt {
 
     // Ergänzen Sie hier Felder nach Bedarf
+    private spielBrett: (Leer | Spieler)[][];
 
     constructor(sizeX: number = 7, sizeY: number = 6) {
-        throw new Error("Not implemented");
+        if (sizeX <= 0 || sizeY <= 0) {
+            throw new Error("Spielfeldgröße muss positiv sein.");
+        }
+
+        // Leeres Spielfeld initialisieren
+        this.spielBrett = [];
+        for (let i = 0; i < sizeX; i++) {
+            this.spielBrett[i] = []; // Initialisiere die Zeile
+            for (let j = 0; j < sizeY; j++) {
+                this.spielBrett[i][j] = LEER; // Setze jedes Feld auf LEER
+            }
+        }
     }
 
-    public get sizeX() {
-        throw new Error("Not implemented");
+    public get sizeX(): number {
+        return this.spielBrett.length;
     }
-    
+
     public get sizeY() {
-        throw new Error("Not implemented");
+        if (this.spielBrett.length > 0){
+            return this.spielBrett[0].length;
+        }else {
+            return 0; 
+        }
     }
 
     public set(x: number, stein: Spieler): boolean {
