@@ -25,6 +25,7 @@ export class VierGewinnt {
 
         // Leeres Spielfeld initialisieren
         this.spielBrett = [];
+        console.log("SpielBrett wurde auf leer initialisiert und enthält jetzt:\n" + this.spielBrett)
         for (let i = 0; i < sizeX; i++) {
             this.spielBrett[i] = []; // Initialisiere die Zeile
             for (let j = 0; j < sizeY; j++) {
@@ -46,7 +47,18 @@ export class VierGewinnt {
     }
 
     public set(x: number, stein: Spieler): boolean {
-        throw new Error("Not implemented");
+        if (x < 0 || x >= this.sizeX) {
+            throw new Error("Ungültige X-Koordinate.");
+        }
+
+        for (let y = this.sizeY - 1; y >= 0; y--) {
+            if (this.spielBrett[x][y] === LEER) {
+                this.spielBrett[x][y] = stein;
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public get(x: number, y: number): Spieler | Leer {
@@ -62,6 +74,4 @@ export class VierGewinnt {
     }
 
     // Ergänzen Sie hier Hilfsmethoden nach Bedarf.
-
-
 }
