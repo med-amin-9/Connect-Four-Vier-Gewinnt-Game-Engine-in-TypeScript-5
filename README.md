@@ -1,29 +1,89 @@
-[![pipeline status](../../../badges/main/pipeline.svg)](../../../-/pipelines/latest)
-[![coverage](../../../badges/main/coverage.svg)](../../../-/pipelines/latest)
+# 🎮 Connect Four (Vier Gewinnt) Game Engine in TypeScript
 
-# WE 1, Blatt 05
+A fully tested **Connect Four (Vier Gewinnt)** game engine implemented in TypeScript, focusing on **2D array manipulation**, **game logic**, and **test-driven development**.  
+Developed as part of the Web Engineering 1 course, this project demonstrates clean state management, algorithmic thinking, and robust error handling.
 
-Zur Bearbeitung und Abgabe des Aufgabenblattes gehen Sie wie folgt vor:
+---
 
-1. Erstellen Sie einen Fork des Projekts unter Ihrer Gitlab-Kennung.
-2. Setzen Sie die Sichtbarkeit Ihres Forks auf private.
-3. Klonen Sie Ihren Fork.
-4. Führen Sie `npm install` im Projektverzeichnis aus.
-5. Bearbeiten Sie die Aufgabe auf dem Branch "main" (dies ist der Standard, normalerweise sollten Sie mit Branches nichts zu tun haben).
-6. 'Committen' Sie alle Ihre Änderungen mindestens nach jeder Teilaufgabe. Geben Sie sinnvolle Commit-Messages an!
+## 📌 Project Description
 
-Die Tests müssen via `npm test` ausführbar sein. Dies ist initial auch schon so konfiguriert.
+This project implements the core logic of the classic **Connect Four** game for two players.  
+The game board size is configurable, and all rules—including turn handling, move validation, win detection, and board state checks—are enforced programmatically.
 
-Die Pipeline (siehe Badge oben) zeigt Ihnen in Ihrem Gitlab-Fork an, ob Ihr Projekt grundsätzlich für die automatische Korrektur vorbereitet ist. Dazu müssen Sie alle Ihre Änderungen mit `git push` nach Gitlab spielen.
+---
 
-Für die Abgabe erstellen Sie eine Zip-Datei `abgabe-Blatt_05.zip` mittels
+## ✨ Features
+
+- Configurable game board size (default: 7 × 6)
+- Strongly typed board representation using TypeScript union types
+- Automatic gravity-based stone placement
+- Player turn validation
+- Winner detection:
+  - Horizontal
+  - Vertical
+  - Diagonal (both directions)
+- Full-board detection
+- Defensive programming with descriptive errors
+- ≥95% automated test coverage with Jest
+
+---
+
+## 🧠 Technical Highlights
+
+- Two-dimensional arrays (arrays of arrays)
+- Type-safe modeling of game state (`Leer | Spieler`)
+- Encapsulated board state with accessors
+- Algorithmic winner detection using nested loops
+- Functional array methods where loops are disallowed
+- Test-driven development (TDD)
+
+---
+
+## 📂 Project Structure
+
 ```
-npm run abgabe
+/src
+  └── VierGewinnt.ts
+
+/tests
+  ├── VierGewinnt.test.ts
+  └── formalities.test.ts
 ```
-Diese enthält Ihr lokales Repository. Diese Datei müssen Sie dann in Moodle hochladen.
 
-Weiteres zur Bearbeitung und Abgabe finden Sie im Blatt "Modalitäten" unter Moodle.
+---
 
-## Lizenz (License)
+## 🧩 Public API
 
-Die Dateien dürfen nur im Rahmen der oben genannten Vorlesung verwendet werden und sind nur zum persönlichen Gebrauch bestimmt.
+- `constructor(sizeX?: number, sizeY?: number)`
+- `get sizeX()` / `get sizeY()`
+- `set(column: number, player: Spieler): boolean`
+- `get(x: number, y: number): Leer | Spieler`
+- `gewinner(): Spieler | undefined`
+- `istVoll(): boolean`
+
+---
+
+## 🛠 Getting Started
+
+```bash
+npm install
+npm test
+npm run build
+```
+
+---
+
+## 🧪 Testing & Coverage
+
+- Comprehensive Jest test suite
+- Covers edge cases and invalid input
+- Enforced method signatures and structure
+- ≥95% statement coverage
+
+---
+
+## 🧰 Tech Stack
+
+- TypeScript
+- Node.js
+- Jest
